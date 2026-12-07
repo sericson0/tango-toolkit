@@ -8,6 +8,9 @@ const productsMap = getProductsMap();
 const { tigertango, hisstory, tigertag, tigertanda } = productsMap;
 const hisstoryLite = productsMap['hisstory-lite'];
 const pluginPlay = productsMap['plugin-play'];
+const hisstoryVersion = 'v1.2.4';
+const hisstoryReleasesUrl = hisstory.downloadLink;
+const hisstoryDownloadUrl = `${hisstoryReleasesUrl}/download/${hisstoryVersion}`;
 
 const WIN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.5l9.75-1.33v9.41H0V3.5zm0 17l9.75 1.33v-9.32H0v7.99zM10.83 21.98L24 24V12.68H10.83v9.3zm0-19.96v9.4H24V0L10.83 2.02z"/></svg>';
 const APPLE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>';
@@ -273,7 +276,7 @@ const productSchemas = products.map((p) => {
 
       <!-- Download -->
       <h3 class="section-label">Get Hisstory</h3>
-      <p class="section-note">Hisstory is free to try for 2 days with full access &mdash; no credit card required. To keep using it after the trial, choose a license below and you&rsquo;ll receive an activation key by email to paste into the app.</p>
+      <p class="section-note">Hisstory Full and Lite are each free to try for 7 days &mdash; no credit card required. To keep using your chosen edition after its trial, choose a license below and you&rsquo;ll receive an activation key by email to paste into that plugin.</p>
 
       <div class="callout callout-config callout-inline">
         <strong>Full vs. Lite.</strong>
@@ -309,16 +312,16 @@ const productSchemas = products.map((p) => {
 
       <div class="download-group">
         <h4 class="download-group-label">2. Download the app</h4>
-        <p class="download-group-note">One installer includes both editions &mdash; your license key decides which one activates.</p>
+        <p class="download-group-note">The installer includes Hisstory Full {hisstoryVersion} and Hisstory Lite {hisstoryVersion}. Install and open Hisstory Lite for a Lite trial or license. <a href={`${hisstoryReleasesUrl}/tag/${hisstoryVersion}`}>Release notes</a></p>
         <div class="download-buttons">
-          <a href="https://github.com/sericson0/hisstory-releases/releases/latest/download/Hisstory-Windows-Installer.exe" class="download-btn-large email-capture-dl" data-product-id="hisstory">
+          <a href={`${hisstoryDownloadUrl}/Hisstory-Windows-Installer.exe`} class="download-btn-large email-capture-dl" data-product-id="hisstory">
             <span class="dl-icon" set:html={WIN_SVG}></span>
             <div>
               <strong>Download for Windows</strong>
               <span>Hisstory installer (.exe)</span>
             </div>
           </a>
-          <a href="https://github.com/sericson0/hisstory-releases/releases/latest/download/Hisstory-macOS.dmg" class="download-btn-large email-capture-dl" data-product-id="hisstory">
+          <a href={`${hisstoryDownloadUrl}/Hisstory-macOS.dmg`} class="download-btn-large email-capture-dl" data-product-id="hisstory">
             <span class="dl-icon" set:html={APPLE_SVG}></span>
             <div>
               <strong>Download for macOS</strong>
@@ -332,18 +335,18 @@ const productSchemas = products.map((p) => {
         <h4 class="download-group-label">Plugin-only downloads (Windows)</h4>
         <p class="download-group-note">Prefer to drop the VST3 in by hand? Grab the plugin for your edition. (macOS plugins are inside the installer above.)</p>
         <div class="download-buttons">
-          <a href="https://github.com/sericson0/hisstory-releases/releases/latest/download/Hisstory.vst3" class="download-btn-large email-capture-dl" data-product-id="hisstory">
+          <a href={`${hisstoryDownloadUrl}/Hisstory.vst3`} class="download-btn-large email-capture-dl" data-product-id="hisstory">
             <span class="dl-icon" set:html={WIN_SVG}></span>
             <div>
               <strong>Hisstory Full &mdash; VST3</strong>
               <span>Hisstory.vst3 &mdash; manual install</span>
             </div>
           </a>
-          <a href="https://github.com/sericson0/hisstory-releases/releases/latest/download/Hisstory.Lite.vst3" class="download-btn-large email-capture-dl" data-product-id="hisstory">
+          <a href={`${hisstoryDownloadUrl}/Hisstory.Lite.vst3`} class="download-btn-large email-capture-dl" data-product-id="hisstory">
             <span class="dl-icon" set:html={WIN_SVG}></span>
             <div>
               <strong>Hisstory Lite &mdash; VST3</strong>
-              <span>Hisstory Lite.vst3 &mdash; manual install</span>
+              <span>Hisstory.Lite.vst3 &mdash; manual install</span>
             </div>
           </a>
         </div>
@@ -361,13 +364,13 @@ const productSchemas = products.map((p) => {
       <p class="callout callout-config callout-inline"><strong>Windows note:</strong> The installer may trigger a SmartScreen warning. Click <strong>More info</strong> &rarr; <strong>Run anyway</strong> to proceed, or download the VST3 plugin and install manually below.</p>
       <div class="guide-content">
         <h4>Windows</h4>
-        <p>Copy the VST3 for your edition (<code>Hisstory.vst3</code> or <code>Hisstory Lite.vst3</code>) into <code>C:\Program Files\Common Files\VST3\</code>, then rescan plugins in your DAW.</p>
+        <p>Copy the downloaded VST3 for your edition (<code>Hisstory.vst3</code> or <code>Hisstory.Lite.vst3</code>) into <code>C:\Program Files\Common Files\VST3\</code>, then rescan plugins in your DAW. Open <strong>Hisstory Lite</strong> in the DAW if you bought a Lite key.</p>
 
         <h4>macOS</h4>
-        <p>Double-click the downloaded <code>.dmg</code> file to mount it &mdash; a window will open showing both <code>Hisstory.vst3</code> and <code>Hisstory.component</code> (Audio Unit). Install whichever format your DAW uses (or both):</p>
+        <p>Double-click the downloaded <code>.dmg</code> file to mount it. It contains Full and Lite plugins in VST3 and Audio Unit formats. Install the edition that matches your key, in whichever format your DAW uses (or both):</p>
         <ul>
-          <li><strong>VST3:</strong> Drag <code>Hisstory.vst3</code> into <code>/Library/Audio/Plug-Ins/VST3/</code> (system-wide) or <code>~/Library/Audio/Plug-Ins/VST3/</code> (current user only).</li>
-          <li><strong>Audio Unit (.component):</strong> Drag <code>Hisstory.component</code> into <code>/Library/Audio/Plug-Ins/Components/</code> (system-wide) or <code>~/Library/Audio/Plug-Ins/Components/</code> (current user only). Required for apps like Audio Hijack.</li>
+          <li><strong>VST3:</strong> Drag <code>Hisstory Lite.vst3</code> (Lite) or <code>Hisstory.vst3</code> (Full) into <code>/Library/Audio/Plug-Ins/VST3/</code> (system-wide) or <code>~/Library/Audio/Plug-Ins/VST3/</code> (current user only).</li>
+          <li><strong>Audio Unit (.component):</strong> Drag <code>Hisstory Lite.component</code> (Lite) or <code>Hisstory.component</code> (Full) into <code>/Library/Audio/Plug-Ins/Components/</code> (system-wide) or <code>~/Library/Audio/Plug-Ins/Components/</code> (current user only). Required for apps like Audio Hijack.</li>
         </ul>
         <p>Eject the disk image, then restart or rescan plugins in your DAW. On first launch, macOS may prompt you to allow the plugin in <strong>System Settings &rarr; Privacy &amp; Security</strong>.</p>
       </div>

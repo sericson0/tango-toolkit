@@ -45,7 +45,7 @@ const PRODUCTS: Record<string, ProductInfo> = {
     guideUrl: "https://tangotoolkit.com/documentation/Hisstory%20User%20Guide.pdf",
     guideLabel: "Hisstory User Guide (PDF)",
     trial: {
-      durationLabel: "for 2 days",
+      durationLabel: "for 7 days",
       purchaseHash: "#hisstory",
     },
   },
